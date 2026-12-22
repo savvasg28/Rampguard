@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # "/" covers action.yml and .github/workflows; the example workflows need their own entry.
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /examples/workflows
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      gradle:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Shadow 9 does not work with the Gradle 8 wrapper this build uses.
+      - dependency-name: com.gradleup.shadow
+        update-types: ["version-update:semver-major"]

@@ -15,7 +15,8 @@ inputs:
     default: .github/rampguard.yml
   play-credentials:
     description: >-
-      Google service-account key JSON (store it as a repository secret). Needed by tick, halt and status.
+      Google service-account key JSON. Always pass it from a secret: GitHub prints any other input in the job log
+      before the action can mask it. Needed by tick, halt and status.
       Alternatively authenticate with google-github-actions/auth before this step and leave this empty.
     default: ""
   version-code:
@@ -100,10 +101,15 @@ runs:
       run: |
         set -euo pipefail
         umask 077
+        # add-mask covers one line, and anything after a line break would be printed as it is, so mask line by line.
+        # Lines such as "{" are skipped: masking them would garble the rest of the log.
+        printf '%s\n' "$PLAY_CREDENTIALS" | tr -d '\r' | sed -E 's/^[[:space:]]+//; s/%/%25/g' |
+          while IFS= read -r line; do
+            if [ "${#line}" -ge 4 ]; then echo "::add-mask::$line"; fi
+          done
         file="$RUNNER_TEMP/play-credentials.json"
         printf '%s' "$PLAY_CREDENTIALS" > "$file"
         echo "GOOGLE_APPLICATION_CREDENTIALS=$file" >> "$GITHUB_ENV"
-        echo "::add-mask::$PLAY_CREDENTIALS"
 
     - name: Run rampguard
       id: run
