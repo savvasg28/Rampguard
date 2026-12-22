@@ -28,6 +28,8 @@ tasks.shadowJar {
     archiveBaseName.set("rampguard")
     archiveClassifier.set("all")
     archiveVersion.set("")
+    // Shadow drops duplicate files before merging unless told to keep them.
+    filesMatching("META-INF/services/**") { duplicatesStrategy = DuplicatesStrategy.INCLUDE }
     mergeServiceFiles()
 }
 

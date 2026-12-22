@@ -14,7 +14,7 @@ allprojects {
 }
 
 /** Google library types stay inside adapters/play, behind the ports. */
-val checkGoogleTypesConfined by tasks.registering {
+tasks.register("checkGoogleTypesConfined") {
     group = "verification"
     description = "Fails the build if any module other than adapters/play imports com.google.*"
     val sources =
