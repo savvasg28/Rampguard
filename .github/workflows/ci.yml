@@ -26,8 +26,8 @@ jobs:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
       - name: Build, test, lint and verify coverage
         run: ./gradlew check koverXmlReport --no-daemon --stacktrace
-      - name: Validate the example configuration against the parser
-        run: ./gradlew :cli:run --no-daemon -q --args="validate --config examples/rampguard.yml"
+      - name: Run the jar that a release would publish on the example configuration
+        run: java -jar cli/build/libs/rampguard-all.jar validate --config examples/rampguard.yml
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -38,3 +38,20 @@ jobs:
             **/build/reports/detekt/
             build/reports/kover/
           if-no-files-found: ignore
+
+  # Runs action.yml the way a user's workflow does. It downloads the last released jar, so this covers the action's own
+  # steps; the job above covers the new jar.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Write a minimal configuration
+        run: |
+          printf 'app: com.example.app\nstages: [10, 100]\n' > "$RUNNER_TEMP/rampguard.yml"
+      - uses: ./
+        with:
+          command: validate
+          config: ${{ runner.temp }}/rampguard.yml
+          play-credentials: '{"note": "not a real key"}'
+      - name: Check that the action removed the credentials file
+        run: test ! -e "$RUNNER_TEMP/play-credentials.json"

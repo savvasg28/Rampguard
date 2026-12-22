@@ -7,7 +7,7 @@ Thank you for considering a contribution. This page tells you how to build, test
 You need JDK 21. Everything else comes through the Gradle wrapper.
 
 ```sh
-./gradlew check            # build, tests, ktlint, detekt, dependency rules, coverage gate
+./gradlew check            # build, tests, ktlint, detekt, dependency rules, coverage gate, fat jar
 ./gradlew ktlintFormat     # format before committing
 ```
 

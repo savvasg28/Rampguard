@@ -53,7 +53,7 @@ data class Status(
             val current = fraction?.let { policy.stageAtOrBelow(it) }
             val next =
                 current?.let { it + 1 }?.takeIf {
-                    active?.status == RolloutStatus.IN_PROGRESS &&
+                    active.status == RolloutStatus.IN_PROGRESS &&
                         it <= policy.lastStageIndex
                 }
             return Status(

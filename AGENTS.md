@@ -36,7 +36,7 @@ behaviour and `docs/adr/` records the decisions behind the code. Read both befor
 ## Build and checks
 
 ```
-./gradlew check            # build, tests, ktlint, detekt, dependency rules, coverage gate
+./gradlew check            # build, tests, ktlint, detekt, dependency rules, coverage gate, fat jar
 ./gradlew ktlintFormat     # fix formatting before committing
 ```
 
