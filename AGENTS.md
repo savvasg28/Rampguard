@@ -40,8 +40,8 @@ behaviour and `docs/adr/` records the decisions behind the code. Read both befor
 ./gradlew ktlintFormat     # fix formatting before committing
 ```
 
-Run Gradle on JDK 17 or 21. The wrapper's Gradle does not start on JDK 25, which recent Android Studio releases
-bundle, so point `JAVA_HOME` at another JDK if `check` fails before compiling anything.
+Run Gradle on JDK 21. JDK 25, which recent Android Studio releases bundle, builds and tests, but detekt 1.23 does not
+run on it, so point `JAVA_HOME` at JDK 21 for `check`.
 
 ktlint uses the `ktlint_official` style. The detekt configuration is `config/detekt/detekt.yml`. Fix the code rather
 than widen the configuration. Write comments that say what the code does, not which document asked for it.

@@ -37,23 +37,24 @@ val allowedCoreDependencyGroups =
         "net.thauvin.erik.urlencoder",
     )
 
-val checkCoreDependencies by tasks.registering {
-    group = "verification"
-    description = "Fails the build if core depends on anything beyond Kotlin, kotlinx and the YAML parser."
-    val runtimeClasspath = configurations.runtimeClasspath
-    val groups =
-        runtimeClasspath.map { cp ->
-            cp.resolvedConfiguration.resolvedArtifacts.map { it.moduleVersion.id.toString() }
-        }
-    inputs.property("resolved", groups)
-    doLast {
-        val offenders =
-            groups.get().filterNot { id -> allowedCoreDependencyGroups.any { id.startsWith("$it:") } }
-        check(offenders.isEmpty()) {
-            "core must stay free of I/O libraries. Forbidden dependencies on core runtime classpath:\n" +
-                offenders.joinToString("\n") { "  - $it" }
+val checkCoreDependencies =
+    tasks.register("checkCoreDependencies") {
+        group = "verification"
+        description = "Fails the build if core depends on anything beyond Kotlin, kotlinx and the YAML parser."
+        val runtimeClasspath = configurations.runtimeClasspath
+        val groups =
+            runtimeClasspath.map { cp ->
+                cp.resolvedConfiguration.resolvedArtifacts.map { it.moduleVersion.id.toString() }
+            }
+        inputs.property("resolved", groups)
+        doLast {
+            val offenders =
+                groups.get().filterNot { id -> allowedCoreDependencyGroups.any { id.startsWith("$it:") } }
+            check(offenders.isEmpty()) {
+                "core must stay free of I/O libraries. Forbidden dependencies on core runtime classpath:\n" +
+                    offenders.joinToString("\n") { "  - $it" }
+            }
         }
     }
-}
 
 tasks.named("check") { dependsOn(checkCoreDependencies) }

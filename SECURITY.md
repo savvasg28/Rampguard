@@ -17,7 +17,7 @@ Rampguard runs inside your GitHub Actions workflow with one secret:
 
 The action writes the key to a mode-600 file in the runner's temporary directory for the duration of the run and
 deletes it afterwards. Rampguard never writes the key to logs, the job summary, the step outputs, exceptions or test
-output. Pass the key from a GitHub secret. GitHub prints any other input in the job log before the action can mask it.
+output. Pass the key from a GitHub secret. GitHub hides secrets in the job log but prints any other input.
 
 Rampguard talks to nothing but Play. Notifying Slack, Sentry, Datadog or Grafana is done by the steps after it in your
 workflow, with those tools' own actions and secrets, so Rampguard never holds them.

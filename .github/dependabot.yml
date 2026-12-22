@@ -19,7 +19,3 @@ updates:
       gradle:
         patterns: ["*"]
         update-types: [minor, patch]
-    ignore:
-      # Shadow 9 does not work with the Gradle 8 wrapper this build uses.
-      - dependency-name: com.gradleup.shadow
-        update-types: ["version-update:semver-major"]

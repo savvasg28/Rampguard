@@ -33,7 +33,3 @@ data class ReleaseId(
 
     override fun toString(): String = "$name[${versionCodes.joinToString(",")}]"
 }
-
-/** Who performed an action on the release. */
-@Serializable
-enum class Actor { GUARD, HUMAN }
