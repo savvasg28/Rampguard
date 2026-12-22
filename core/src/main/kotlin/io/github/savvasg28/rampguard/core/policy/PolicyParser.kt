@@ -57,7 +57,7 @@ object PolicyParser {
                 return PolicyResult.Invalid(listOf(unknownProperty(e)))
             } catch (e: YamlException) {
                 val path = e.path.toHumanReadableString().ifBlank { "<root>" }
-                return PolicyResult.Invalid(listOf(ConfigError(path, e.message ?: "invalid YAML")))
+                return PolicyResult.Invalid(listOf(ConfigError(path, e.message)))
             } catch (e: SerializationException) {
                 return PolicyResult.Invalid(listOf(ConfigError("<root>", e.message ?: "invalid configuration")))
             }
@@ -73,7 +73,7 @@ object PolicyParser {
                 "notify" -> " ('notify' was removed, see ADR 0013; the action reports through step outputs)"
                 else -> ""
             }
-        return ConfigError(path, (e.message ?: "unknown property '${e.propertyName}'") + hint)
+        return ConfigError(path, e.message + hint)
     }
 
     private val REMOVED_KEYS =
