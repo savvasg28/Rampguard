@@ -80,8 +80,8 @@ runs:
       env:
         # The jar this copy of the action runs. The release workflow rewrites both lines; pin the action ref
         # (savvasg28/Rampguard@v1.0.0) to pin the jar.
-        VERSION: v1.1.0
-        SHA256: "bd46a9ad18701cc080ab40810fed03238601021830e76d8efeabbd94f7178f60"
+        VERSION: v1.1.1
+        SHA256: "3163973094a97787197350d1047bd3eb154e2afa06c4d89e2fdf1a4e9dbde162"
       run: |
         set -euo pipefail
         jar="$RUNNER_TEMP/rampguard.jar"
